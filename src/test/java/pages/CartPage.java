@@ -49,6 +49,12 @@ public class CartPage {
         wait.until(
                 ExpectedConditions.elementToBeClickable(removeBackpackButton)
         ).click();
+
+        wait.until(
+                ExpectedConditions.invisibilityOfElementLocated(
+                        removeBackpackButton
+                )
+        );
     }
 
     public void proceedToCheckout() {
