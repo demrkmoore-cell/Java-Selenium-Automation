@@ -85,6 +85,15 @@ public class ProductsPage {
     }
 
     public void openCart() {
-        driver.findElement(cartLink).click();
+        wait.until(
+                ExpectedConditions.elementToBeClickable(cartLink)
+        ).click();
+
+        wait.until(ExpectedConditions.urlContains("cart.html"));
+        wait.until(
+                ExpectedConditions.textToBePresentInElementLocated(
+                        pageTitle, "Your Cart"
+                )
+        );
     }
 }
