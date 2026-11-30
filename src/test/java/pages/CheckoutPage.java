@@ -35,23 +35,31 @@ public class CheckoutPage {
             String lastName,
             String postalCode
     ) {
+        enterAndVerify(firstNameField, firstName);
+        enterAndVerify(lastNameField, lastName);
+        enterAndVerify(postalCodeField, postalCode);
+    }
+
+    private void enterAndVerify(By field, String value) {
         wait.until(
-                ExpectedConditions.visibilityOfElementLocated(firstNameField)
-        ).sendKeys(firstName);
+                ExpectedConditions.visibilityOfElementLocated(field)
+        ).sendKeys(value);
 
         wait.until(
-                ExpectedConditions.visibilityOfElementLocated(lastNameField)
-        ).sendKeys(lastName);
-
-        wait.until(
-                ExpectedConditions.visibilityOfElementLocated(postalCodeField)
-        ).sendKeys(postalCode);
+                ExpectedConditions.attributeToBe(field, "value", value)
+        );
     }
 
     public void continueCheckout() {
         wait.until(
                 ExpectedConditions.elementToBeClickable(continueButton)
         ).click();
+
+        // Valid details advance to Overview; invalid details display an error.
+        wait.until(ExpectedConditions.or(
+                ExpectedConditions.textToBe(pageTitle, "Checkout: Overview"),
+                ExpectedConditions.visibilityOfElementLocated(errorMessage)
+        ));
     }
 
     public String getErrorMessage() {
